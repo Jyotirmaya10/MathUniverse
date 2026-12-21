@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <meta name="description" content="MathUniverse: interactive geometry and graphing calculators.">
+  <title>MathUniverse | Explore Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="MathUniverse home"><span class="brand-mark">M</span><span>Math<span class="brand-accent">Universe</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-link" data-view="geometry"><span class="nav-icon">◇</span> Geometry lab</button>
+        <button class="nav-link" data-view="graph"><span class="nav-icon">⌁</span> Graphing calculator</button>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><div><div class="eyebrow" id="pageEyebrow">YOUR MATHEMATICS WORKSPACE</div><div class="page-title" id="pageTitle">Explore. Calculate. Understand.</div></div><button class="btn btn-quiet" id="theme">Light mode</button></header>
+      <section class="view active" id="view-home">
+        <div class="hero panel">
+          <div class="hero-copy"><div class="pill"><span class="pill-dot"></span> A smarter way to explore maths</div><h1>Make mathematics<br><span>make sense.</span></h1><p>Calculate geometric properties, explore mathematical functions and see the ideas behind the numbers.</p><div class="hero-actions"><button class="btn btn-primary" data-open-view="geometry">Open Geometry Lab <span>↗</span></button><button class="btn btn-secondary" data-open-view="graph">Explore graphs</button></div></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-cube"><i></i><b></b></div><div class="art-sphere"></div><div class="art-formula">y = f(x)</div><div class="art-coord"><span></span><span></span></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>Your calculation tools</h2></div><span class="section-note">Choose a workspace to begin</span></div>
+        <div class="tool-grid">
+          <button class="tool-card geometry-card" data-open-view="geometry"><span class="tool-icon">◇</span><span class="tool-tag">21 SHAPES</span><strong>Interactive Geometry</strong><span class="tool-description">Explore 2D and 3D shapes with live diagrams, formulas and step-by-step results.</span><span class="tool-footer">Open geometry lab <b>↗</b></span></button>
+          <button class="tool-card graph-card" data-open-view="graph"><span class="tool-icon">⌁</span><span class="tool-tag">FUNCTION PLOTTER</span><strong>Graphing Calculator</strong><span class="tool-description">Plot multiple functions, inspect coordinates and explore roots, intersections and calculus.</span><span class="tool-footer">Open graphing lab <b>↗</b></span></button>
+        </div>
+        <div class="section-heading compact-heading"><div><div class="eyebrow">INSIDE MATHUNIVERSE</div><h2>Built to help you understand</h2></div></div>
+        <div class="feature-grid"><article class="feature-card"><span>01</span><div><strong>See it change</strong><p>Interactive diagrams respond as you change dimensions and function inputs.</p></div></article><article class="feature-card"><span>02</span><div><strong>Follow the formula</strong><p>Get the mathematical relationship and a readable breakdown alongside results.</p></div></article><article class="feature-card"><span>03</span><div><strong>Learn by exploring</strong><p>Compare two curves to see where they cross, or change a side length to see how the area changes.</p></div></article></div>
+      </section>
+      <section class="view" id="view-geometry">
+        <div class="module-intro"><div><div class="eyebrow">GEOMETRY WORKSPACE</div><h1>Interactive <span>Geometry Lab</span></h1><p>Choose a shape, change its dimensions and explore its properties in real time.</p></div><div class="module-stat"><strong>21</strong><span>SHAPES AVAILABLE</span></div></div>
+        <div class="geometry-layout">
+          <aside class="shape-picker panel"><div class="picker-tabs"><button class="picker-tab active" data-dimension="2d">2D Shapes <span>11</span></button><button class="picker-tab" data-dimension="3d">3D Shapes <span>10</span></button></div><label class="search-wrap"><span>⌕</span><input id="shapeSearch" type="search" placeholder="Find a shape..."></label><div class="shape-options" id="shapeOptions"></div></aside>
+          <div class="calculator-column"><div class="panel calculator-panel"><div class="calc-heading"><div><div class="eyebrow" id="shapeDimensionLabel">2D SHAPE</div><h2 id="shapeName">Square</h2><p id="shapeDescription">A quadrilateral with four equal sides and four right angles.</p></div><button class="btn btn-quiet" id="resetGeometry">↺ Reset</button></div>
+            <div class="calc-body"><div class="input-section"><div class="subheading">DIMENSIONS <span>Enter positive values</span></div><div id="geometryInputs" class="input-grid"></div><label class="unit-control">Unit <select id="geometryUnit"><option value="unit">unit</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select></label><div id="geometryError" class="error-message" role="alert"></div></div>
+              <div class="diagram-section"><div class="subheading">LIVE DIAGRAM <span>Not to scale</span></div><div class="diagram-stage" id="geometryDiagram" aria-label="Dynamic shape diagram"></div><div class="diagram-legend"><span><i class="legend-line"></i> Shape outline</span><span><i class="legend-dot"></i> Dimensions</span></div></div></div>
+            <div class="results-section"><div class="subheading">CALCULATED RESULTS <span>Updates automatically</span></div><div class="result-grid" id="geometryResults"><div class="empty-result">Enter dimensions to see your results.</div></div></div>
+            <div class="steps-section"><div class="subheading">FORMULAS & EXPLANATION</div><div id="geometrySteps" class="steps-content">Select a shape and enter its dimensions to see the formulas.</div></div>
+          </div><div class="math-note"><span class="note-icon">i</span><span>Results are calculated in the selected unit. Areas use square units and volumes use cubic units. Decimal values are rounded for display.</span></div></div>
+        </div>
+      </section>
+      <section class="view" id="view-graph">
+        <div class="module-intro"><div><div class="eyebrow">FUNCTION WORKSPACE</div><h1>Graphing <span>Calculator</span></h1><p>Plot functions, explore coordinate behaviour and run numerical calculations.</p></div><div class="module-stat"><strong>f(x)</strong><span>FUNCTION PLOTTER</span></div></div>
+        <div class="graph-layout">
+          <aside class="graph-controls panel"><div class="graph-panel-heading"><div><div class="eyebrow">FUNCTIONS</div><h2>Expression list</h2></div><button class="icon-button" id="addFunction" title="Add function" aria-label="Add function">＋</button></div><div id="functionList" class="function-list"></div><div class="graph-hint">Examples: <code>x^2</code>, <code>sin(x)</code>, <code>2*x+1</code>, <code>sqrt(x)</code>. Trigonometric inputs use radians; log is base 10 and ln is natural log.</div><div class="control-divider"></div><div class="subheading">VIEW WINDOW</div><div class="range-grid"><label>X min<input type="number" id="xMin" value="-10" step="any"></label><label>X max<input type="number" id="xMax" value="10" step="any"></label><label>Y min<input type="number" id="yMin" value="-10" step="any"></label><label>Y max<input type="number" id="yMax" value="10" step="any"></label></div><button class="btn btn-secondary full-width" id="applyRange">Apply range</button><div class="control-divider"></div><div class="subheading">GRAPH OPTIONS</div><label class="toggle-row"><span>Show grid</span><input type="checkbox" id="showGrid" checked><i></i></label><label class="toggle-row"><span>Show axes</span><input type="checkbox" id="showAxes" checked><i></i></label><button class="btn btn-quiet full-width" id="resetGraph">↺ Reset graph view</button></aside>
+          <div class="graph-main"><div class="graph-card panel"><div class="graph-card-top"><div><div class="eyebrow">INTERACTIVE PLOT</div><h2>Cartesian plane</h2></div><button class="btn btn-secondary" id="expand" aria-controls="plot" aria-expanded="false">⛶ Expand</button></div><div id="plot" class="plot-area"><div class="plot-fallback">Loading graph…</div></div><div class="plot-footer"><span>Scroll to zoom · Drag to pan · Double-click to reset</span><span id="plotCoordinates">x: — &nbsp; y: —</span></div></div>
+            <div class="analysis-card panel"><div class="graph-card-top"><div><div class="eyebrow">NUMERICAL TOOLS</div><h2>Explore a function</h2></div></div><div class="analysis-grid"><section class="analysis-tool"><h3>Evaluate f(x)</h3><p>Find the function value at an x-coordinate.</p><div class="inline-input"><input type="number" id="evalX" value="2" step="any" aria-label="Evaluate at x"><button class="btn btn-primary" id="evaluateBtn">Calculate</button></div><div class="analysis-output" id="evalOutput">—</div></section><section class="analysis-tool"><h3>Numerical derivative</h3><p>Estimate the slope at a chosen x-coordinate.</p><div class="inline-input"><input type="number" id="derivativeX" value="2" step="any" aria-label="Derivative at x"><button class="btn btn-primary" id="derivativeBtn">Calculate</button></div><div class="analysis-output" id="derivativeOutput">—</div></section><section class="analysis-tool"><h3>Definite integral</h3><p>Approximate signed area between two bounds.</p><div class="inline-input two-inputs"><input type="number" id="integralA" value="0" step="any" aria-label="Integral lower bound"><input type="number" id="integralB" value="2" step="any" aria-label="Integral upper bound"><button class="btn btn-primary" id="integralBtn">Calculate</button></div><div class="analysis-output" id="integralOutput">—</div></section><section class="analysis-tool"><h3>Roots & intersections</h3><p>Approximate x-intercepts and crossings in the visible range.</p><button class="btn btn-secondary" id="analyzeBtn">Analyze graph</button><div class="analysis-output analysis-list" id="analysisOutput">Select Analyze graph to find roots and intersections.</div></section></div><p class="method-note">Numerical tools use approximations and may miss tangential roots, discontinuities or closely spaced intersections.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
